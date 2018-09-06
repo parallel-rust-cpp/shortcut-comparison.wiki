@@ -4,6 +4,7 @@ This tutorial will walk through a Rust implementation of the [shortcut problem](
 We will be implementing 8 Rust libraries, all containing an incrementally improved version of a function called `step`, using a [C++ implementation](/src/cpp/) as a reference point to compare the performance of our Rust libraries.
 All implementations will be parallelized with the help of an external Rust library called [Rayon](https://docs.rs/rayon/1.0.2/rayon/).
 This tutorial assumes the reader feels comfortable both reading and writing C or C++, but is new to the Rust language.
+We will also be referencing extensively the original [C++ solution](http://ppc.cs.aalto.fi/ch2/).
 
 
 ## Rust
