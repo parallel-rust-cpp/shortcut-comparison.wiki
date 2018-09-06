@@ -9,4 +9,4 @@
 ### [v6, Prefetching](v6)
 ### [v7, Cache reuse](v7)
 ## Curiosities
-### [NaN optimization](f32_min_method)
+### [NaN optimization](NaN optimization)
