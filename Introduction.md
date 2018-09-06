@@ -1,4 +1,4 @@
-# Solving the shortcut problem with Rust
+## Solving the shortcut problem with Rust
 
 This tutorial will walk through a Rust implementation of the [shortcut problem](http://ppc.cs.aalto.fi/ch2/).
 We will be implementing 8 Rust libraries, all containing an incrementally improved version of a function called `step`, using a [C++ implementation](/src/cpp/) as a reference point to compare the performance of our Rust libraries.
