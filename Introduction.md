@@ -4,18 +4,17 @@ This tutorial will walk through a Rust implementation of the [shortcut problem](
 We will be implementing 8 Rust libraries, all containing an incrementally improved version of a function called `step`, using a [C++ implementation](../blob/master/src/cpp/) as a reference point to compare the performance of our Rust libraries.
 All implementations will be parallelized with the help of an external Rust library called [Rayon](https://docs.rs/rayon/1.0.2/rayon/).
 This tutorial assumes the reader feels comfortable both reading and writing C or C++, but is new to the Rust language.
-We will also be referencing extensively the original [C++ solution](http://ppc.cs.aalto.fi/ch2/).
+We will also be referencing extensively the original [C++ solutions](http://ppc.cs.aalto.fi/ch2/v0).
 
 
 ## Rust
 
 [Rust](https://www.rust-lang.org/en-US/) is a relatively young, systems programming language, which uses LLVM as a compiler backend to produce native code for various platforms.
 Compared to C++, Rust enforces rather strict data ownership and reference borrowing semantics through static type checking and compile-time lifetime analysis of variables.
-This is a fundamental design choice, built into the language.
 According to the Rust documentation, these restrictions are meant to provide memory and thread safe programs by default, without the overhead from running a dynamic garbage collector.
 
 Since this project will focus mostly on investigating the performance aspects of Rust, many significant language features are left uncovered.
-The reader is encouraged to explore other tutorials in addition to this one in order to get a more holistic overview of the language.
+The reader is encouraged to explore other tutorials in addition to this one to obtain a more holistic understanding of the language.
 
 
 ## Calling Rust functions from C++
@@ -86,7 +85,7 @@ When we pass `r` into `_step` in the previous code block example, we have to exp
 In Rust this is called a mutable borrow.
 Mutable borrows cannot be aliased, which means it is not possible to have more than one mutable reference to `r` within one scope at a time.
 Immutable borrows, on the other hand, may be aliased.
-This means that we can have an arbitrary amount of references to `d` in any scope.
+Therefore, it is not a problem to have several immutable references to e.g. `d` in concurrently executing threads.
 
 Note also that the parent C++ program, which will be calling our `step` function, has [ownership](https://doc.rust-lang.org/book/second-edition/ch04-01-what-is-ownership.html) of the data.
 While the Rust compiler may restrict the amount of concurrent mutable references for `r`, there is obviously no way it can ensure the parent program will not mutate the underlying data `r` refers to.
