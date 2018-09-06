@@ -1,3 +1,3 @@
-* [Introduction](intro.md)
-* [Baseline](v0.md)
-* [NaN optimization](f32_min_method.md)
+## [Introduction](intro)
+## [Baseline](v0)
+## [NaN optimization](f32_min_method)
