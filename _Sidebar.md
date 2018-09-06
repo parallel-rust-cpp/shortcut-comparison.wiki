@@ -1,5 +1,4 @@
-## Introduction
-### C++ to Rust(intro)
+## [Introduction](Introduction)
 ## Implementations
 ### [v0, baseline](v0)
 ## Curiosities
