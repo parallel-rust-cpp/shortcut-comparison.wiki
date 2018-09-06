@@ -8,5 +8,4 @@
 ### [v5, More register reuse](v5)
 ### [v6, Prefetching](v6)
 ### [v7, Cache reuse](v7)
-## Curiosities
-### [NaN optimization](NaN_optimization)
+## [Curiosities](Curiosities)
