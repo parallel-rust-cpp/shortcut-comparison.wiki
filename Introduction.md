@@ -75,7 +75,7 @@ We can proceed by calling our Rust function `_step`, which provides the actual R
 ```rust
         _step(&mut r, d, n as usize);
 ```
-The implementation of `_step` is discussed in more detail in the [next chapter](v0.md).
+The implementation of `_step` is discussed in more detail in the [next chapter](v0).
 
 
 ### Borrowing and ownership
