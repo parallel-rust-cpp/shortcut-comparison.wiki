@@ -13,8 +13,6 @@ Therefore, no ports are left for executing the prefetch instructions, and using 
 
 ## NaN optimization
 
-### `v.min(z)`
-
 Consider the Rust v0 [implementation](/src/rust/v0_baseline/src/lib.rs) of the step function.
 The most performance critical part of the function is where we update the minimum:
 
@@ -57,8 +55,6 @@ Inspecting the output of the compiler (using toolchain `nightly-x86_64-unknown-l
 
 It would seem as the compiler has generated some rather elaborate scheme involving copying bits around in the registers, just to compute the minimum of two floating point numbers.
 Inspecting the implementation of the [f32::min](https://doc.rust-lang.org/src/core/num/f32.rs.html#398-408) function reveals that there is an additional check for NaN input, which would explain the additional assembly instructions.
-
-### `if z < v { z } else { v }`
 
 Let's replace the `min` function with a straightforward `if else` expression:
 
