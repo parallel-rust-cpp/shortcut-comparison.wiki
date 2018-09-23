@@ -8,4 +8,4 @@
 ### v5, More register reuse
 ### [v6, Prefetching](v6)
 ### v7, Cache reuse
-## [Curiosities](Curiosities)
+## [Results](Results)
