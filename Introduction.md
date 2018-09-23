@@ -88,7 +88,7 @@ Immutable borrows, on the other hand, may be aliased.
 Therefore, it is not a problem to have several immutable references to e.g. `d` in concurrently executing threads.
 
 Note also that the parent C++ program, which will be calling our `step` function, has [ownership](https://doc.rust-lang.org/book/second-edition/ch04-01-what-is-ownership.html) of the data.
-While the Rust compiler may restrict the amount of concurrent mutable references for `r`, there is obviously no way it can ensure the parent program will not mutate the underlying data `r` refers to.
+While the Rust compiler may restrict the amount of concurrent mutable references for our result data pointer wrapper (slice) `r`, there is obviously no way it can ensure the parent program will not mutate the underlying data `r` refers to.
 However, Rust is able to restrict the amount of mutable references we may create from `r`, which will be an important fact to consider when parallelizing our Rust implementation.
 
 
