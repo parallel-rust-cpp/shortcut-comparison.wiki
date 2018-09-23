@@ -4,13 +4,6 @@ The Rust compiler seems to be rather lenient what comes to automatically inlinin
 By making the hottest functions in the [`tools::simd`](../src/rust/tools/src/simd.rs) module eligible for inlining by adding the `#[inline]` compile-time attribute, the amount of CPU cycles during benchmarking was reduced by a factor of 10.
 
 
-## Poor prefetching
-
-Prefetching hardly helps in the v6 implementation.
-Given the high ratio of instructions per cycles during execution of the Rust implementations, it seems that the Rust compiler is able to generate instructions that saturate all CPU execution ports rather well.
-Therefore, no ports are left for executing the prefetch instructions, and using them actually makes the running times even worse.
-
-
 ## NaN optimization
 
 Consider the Rust v0 [implementation](/src/rust/v0_baseline/src/lib.rs) of the step function.
