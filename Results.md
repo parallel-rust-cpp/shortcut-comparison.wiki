@@ -1,7 +1,7 @@
 ## Cross-crate linking
 
 The Rust compiler seems to be rather lenient what comes to automatically inlining cross-crate function calls.
-By making the hottest functions in the [`tools::simd`](../src/rust/tools/src/simd.rs) module eligible for inlining by adding the `#[inline]` compile-time attribute, the amount of CPU cycles during benchmarking was reduced by a factor of 10.
+By making the hottest functions in the [`tools::simd`](../blob/master/src/rust/tools/src/simd.rs) module eligible for inlining by adding the `#[inline]` compile-time attribute, the amount of CPU cycles during benchmarking was reduced by a factor of 10.
 
 
 ## NaN optimization
